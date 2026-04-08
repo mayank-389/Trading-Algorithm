@@ -128,12 +128,7 @@ class UpstoxConnector:
         if "|" in raw:
             return raw
         # Try optional env mapping first.
-        upper_raw = raw.upper()
-        mapped = self.symbol_map.get(upper_raw)
-        if not mapped and upper_raw.endswith(".NS"):
-            mapped = self.symbol_map.get(upper_raw.replace(".NS", ""))
-        if not mapped and upper_raw.startswith("NSE:"):
-            mapped = self.symbol_map.get(upper_raw.replace("NSE:", ""))
+        mapped = self.symbol_map.get(raw.upper())
         if mapped:
             return mapped
         return None

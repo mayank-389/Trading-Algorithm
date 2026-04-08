@@ -1,0 +1,18 @@
+{
+  "training_date": "2026-03-28T13:26:11.498999",
+  "training_period_days": 3650,
+  "training_period_years": 10,
+  "total_stocks_trained": 46,
+  "avg_test_accuracy": 52.80257027403006,
+  "best_test_accuracy": 58.5195530726257,
+  "min_confidence_threshold": 75,
+  "recommended_stocks": [
+    "LUPIN",
+    "SUNPHARMA",
+    "TATACONSUM",
+    "BHARTIARTL",
+    "LT"
+  ],
+  "average_accuracy": "52.8%",
+  "model_status": "NEEDS_IMPROVEMENT"
+}

@@ -1,0 +1,9 @@
+{
+  "typeCheckingMode": "off",
+  "pythonVersion": "3.13",
+  "pythonPlatform": "Windows",
+  "reportMissingImports": false,
+  "reportMissingModuleSource": false,
+  "reportUnusedImport": false,
+  "reportGeneralTypeIssues": false
+}

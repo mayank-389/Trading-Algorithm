@@ -9,11 +9,7 @@ with fallback across both.
 import logging
 from typing import Any, Dict, List, Optional
 
-from config import (
-    ALLOW_ORDER_FALLBACK_TO_UPSTOX,
-    PREFERRED_ORDER_BROKER,
-    PREFERRED_QUOTE_BROKER,
-)
+from config import PREFERRED_ORDER_BROKER, PREFERRED_QUOTE_BROKER
 from upstox_connector import UpstoxConnector
 from zerodha_connector import ZerodhaConnector
 
@@ -78,10 +74,6 @@ class ComboBrokerConnector:
                     return quote
             else:
                 quote = self.zerodha.get_quote(instrument)
-                if not quote and isinstance(instrument, str):
-                    base = instrument.replace(".NS", "").replace("NSE:", "").upper()
-                    if base:
-                        quote = self.zerodha.get_quote(f"NSE:{base}")
                 if quote:
                     return quote
         return None
@@ -104,12 +96,7 @@ class ComboBrokerConnector:
         normalized_side = side.upper()
         normalized_order_type = order_type or ("LIMIT" if price is not None else "MARKET")
 
-        order_sources = self._ordered_order_sources()
-        # Enforce Zerodha-only real trading by default.
-        if not ALLOW_ORDER_FALLBACK_TO_UPSTOX:
-            order_sources = ["zerodha"]
-
-        for source in order_sources:
+        for source in self._ordered_order_sources():
             if source == "zerodha":
                 order_id = self.zerodha.place_order(
                     symbol=symbol,
@@ -120,9 +107,6 @@ class ComboBrokerConnector:
                 )
                 if order_id:
                     return order_id
-                if not ALLOW_ORDER_FALLBACK_TO_UPSTOX:
-                    logger.error("Zerodha order failed and Upstox fallback is disabled.")
-                    return None
             else:
                 order_id = self.upstox.place_order(
                     symbol=symbol,
@@ -185,3 +169,54 @@ class ComboBrokerConnector:
             if profile:
                 return profile
         return None
+    
+    def fetch_data(self, symbol: str, interval: str = '1d', days: int = 90) -> Optional[Any]:
+        """
+        Fetch OHLCV data from professional database.
+        Real data from NSE via Upstox/yfinance.
+        
+        Args:
+            symbol: Stock symbol (e.g., 'RELIANCE', 'TCS', 'INFY')
+            interval: Candle interval ('1d', '1h', '15m')
+            days: Number of days of historical data
+        
+        Returns:
+            pandas DataFrame with OHLCV data from database
+        """
+        try:
+            from database_manager import DatabaseManager
+            from upstox_data_fetcher import UpstoxDataFetcher
+            import time
+            
+            # Initialize database and fetcher
+            db = DatabaseManager()
+            fetcher = UpstoxDataFetcher(db)
+            
+            # First, try to get data from database
+            logger.info(f"Fetching {symbol} from database...")
+            df = db.get_ohlcv(symbol, days=days, interval=interval)
+            
+            if df is None or len(df) < 20:
+                # Database empty or insufficient data, fetch from Upstox/yfinance
+                logger.warning(f"Database has insufficient data for {symbol}, fetching REAL data...")
+                df = fetcher.fetch_historical_ohlcv(symbol, period=f'{days}d', interval=interval)
+                
+                if df is None:
+                    logger.error(f"❌ Failed to fetch data for {symbol}")
+                    return None
+            
+            logger.info(f"✅ Retrieved {len(df)} REAL candles for {symbol} from database")
+            db.close()
+            return df
+            
+        except Exception as e:
+            logger.error(f"Error fetching data for {symbol}: {e}")
+            import traceback
+            traceback.print_exc()
+            return None
+        
+        except Exception as e:
+            logger.error(f"Error fetching data for {symbol}: {e}")
+            return None
+
+

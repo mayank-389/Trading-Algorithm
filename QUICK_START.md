@@ -3,12 +3,14 @@
 ## 3-Minute Setup
 
 ### Step 1: Install & Setup (2 min)
+
 ```bash
 # Run this in the Trading folder
 setup.bat
 ```
 
 This will:
+
 - ✅ Create Python virtual environment
 - ✅ Install all dependencies
 - ✅ Create .env file
@@ -16,45 +18,53 @@ This will:
 ### Step 2: Get Your API Keys (1 min)
 
 #### Zerodha (FOR LIVE TRADING)
-1. Go to https://kite.trade/apps
+
+1. Go to [https://kite.trade/apps](https://kite.trade/apps)
 2. Click "Create New" → Enter app name "AI-Trading"
 3. Copy your **API Key**
 4. Go to Settings → Generate tokens
 5. Get **Access Token**
 
 #### NewsAPI (For News)
-1. Visit https://newsapi.org
+
+1. Visit [https://newsapi.org](https://newsapi.org)
 2. Sign up free
 3. Copy **API Key**
 
 #### Finnhub (For Stock Data)
-1. Go to https://finnhub.io
+
+1. Go to [https://finnhub.io](https://finnhub.io)
 2. Sign up free
 3. Copy **API Key**
 
 #### Claude AI (You have from GitHub Student!)
-1. Go to https://console.anthropic.com
+
+1. Go to [https://console.anthropic.com](https://console.anthropic.com)
 2. Get **API Key**
 
 ### Step 3: Configure
+
 1. Open `.env` file
 2. Paste your keys:
-```
-ZERODHA_API_KEY=your_key
-NEWSAPI_KEY=your_key
-FINNHUB_API_KEY=your_key
-ANTHROPIC_API_KEY=your_key
-```
+
+   ```ini
+   ZERODHA_API_KEY=your_key
+   NEWSAPI_KEY=your_key
+   FINNHUB_API_KEY=your_key
+   ANTHROPIC_API_KEY=your_key
+   ```
+
 3. Save file
 
 ### Step 4: Run Trading System
+
 ```bash
 python main.py
 ```
 
 ## First Trade Example
 
-```
+```text
 System boots up and shows:
 📊 MORNING SCAN RESULTS...
 
@@ -87,7 +97,7 @@ System:
 ## Commands You'll Use
 
 | Command | What It Does |
-|---------|-------------|
+| --- | --- |
 | `analyze RELIANCE` | Full AI analysis of stock |
 | `screen` | Re-run stock screener |
 | `monitor` | See your live positions |
@@ -98,8 +108,9 @@ System:
 
 ## Understanding the Output
 
-### Stock Recommendation Example:
-```
+### Stock Recommendation Example
+
+```text
 🎯 RELIANCE
 Entry Zone: 2420-2430
 Target: 2500
@@ -109,16 +120,18 @@ Confidence: 9/10
 Reason: RSI oversold, volume surge, above SMA50
 ```
 
-### Chart Pattern Alerts:
-```
+### Chart Pattern Alerts
+
+```text
 📈 BREAKOUT ABOVE RESISTANCE      ← BUY SIGNAL
 ✅ RSI OVERSOLD (<30)              ← BUY SIGNAL  
 📈 MACD BULLISH CROSSOVER         ← BUY SIGNAL
 💪 STRONG UPTREND                  ← TREND
 ```
 
-### Trade Execution:
-```
+### Trade Execution
+
+```text
 You: trade RELIANCE BUY 1 2500
 System: 
   ✅ ORDER PLACED
@@ -131,18 +144,21 @@ System:
 ## Money Management Rules
 
 **The system auto-calculates:**
+
 - Risk per trade: 2% of capital
 - Position size: Based on stop loss
 - Maximum positions: 5 concurrent
 
 Example (₹100,000 capital):
+
 - Risk per trade: ₹2,000
 - If SL is ₹30 away → Buy 66 shares
 
 ## Real-Time Monitoring
 
 Once in a trade:
-```
+
+```text
 🟢 RELIANCE (LONG)
 ├─ Entry: ₹2430
 ├─ Current: ₹2450 (+₹20) ✅
@@ -163,26 +179,30 @@ Press 'monitor' anytime to see all positions
 
 ## Troubleshooting
 
-**"Zerodha not connected"**
-```
+### Zerodha not connected
+
+```text
 Run: python zerodha_connector.py
 Follow link to login
 Copy request_token from URL
 Add to .env file and restart
 ```
 
-**"No news showing up"**
+### No news showing up
+
 - Check your NEWSAPI_KEY in .env
 - Verify API quotas not exceeded
 
-**"AI not responding"**
+### AI not responding
+
 - Check ANTHROPIC_API_KEY
 - Verify internet connection
 
 ## Trading Statistics Example
 
 After first day:
-```
+
+```text
 📊 TODAY'S PERFORMANCE
 ├─ Trades: 3 executed
 ├─ Wins: 2 ✅
@@ -192,7 +212,7 @@ After first day:
 └─ Review: Tech sector strong, repeat tomorrow
 ```
 
-## IMPORTANT: Paper Trading First! 📝
+## IMPORTANT: Paper Trading First
 
 **Before using real money:**
 
@@ -203,6 +223,7 @@ After first day:
 5. Only THEN use real capital
 
 **Run in paper mode by commenting out actual trades:**
+
 ```python
 # In main.py, comment line:
 # zerodha.place_order(...)  # This sends REAL orders

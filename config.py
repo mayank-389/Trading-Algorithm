@@ -8,9 +8,12 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+
+def _as_bool(raw: str) -> bool:
+    return str(raw).strip().lower() in {"1", "true", "yes", "on"}
+
 # ============ ZERODHA (KiteConnect) ============
 ZERODHA_API_KEY = os.getenv("ZERODHA_API_KEY", "your_api_key")
-ZERODHA_API_SECRET = os.getenv("ZERODHA_API_SECRET", "")
 ZERODHA_ACCESS_TOKEN = os.getenv("ZERODHA_ACCESS_TOKEN", "")
 ZERODHA_USERID = os.getenv("ZERODHA_USERID", "")
 ZERODHA_PASSWORD = os.getenv("ZERODHA_PASSWORD", "")
@@ -26,8 +29,7 @@ UPSTOX_SYMBOL_MAP_JSON = os.getenv("UPSTOX_SYMBOL_MAP_JSON", "{}")
 
 # ============ BROKER COMBO ROUTING ============
 PREFERRED_QUOTE_BROKER = os.getenv("PREFERRED_QUOTE_BROKER", "upstox").lower()
-PREFERRED_ORDER_BROKER = os.getenv("PREFERRED_ORDER_BROKER", "upstox").lower()
-ALLOW_ORDER_FALLBACK_TO_UPSTOX = os.getenv("ALLOW_ORDER_FALLBACK_TO_UPSTOX", "true").lower() == "true"
+PREFERRED_ORDER_BROKER = os.getenv("PREFERRED_ORDER_BROKER", "zerodha").lower()
 
 # ============ NEWS & SENTIMENT ============
 NEWSAPI_KEY = os.getenv("NEWSAPI_KEY", "your_newsapi_key")
@@ -37,6 +39,11 @@ FINNHUB_API_KEY = os.getenv("FINNHUB_API_KEY", "your_finnhub_key")
 # Get from https://github.com/settings/tokens
 # FREE: GPT-4o, Claude-3.5-Sonnet, Llama-2, etc via GitHub Student Pack
 GITHUB_TOKEN = os.getenv("GITHUB_TOKEN", "your_github_token")
+
+# ============ EXECUTION MODE ============
+# true  -> simulate orders in app (paper trading)
+# false -> send real orders to broker APIs
+PAPER_MODE = _as_bool(os.getenv("PAPER_MODE", "true"))
 
 # ============ PROFESSIONAL TRADING PARAMETERS ============
 

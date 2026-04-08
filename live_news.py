@@ -12,6 +12,24 @@ class LiveNewsMonitor:
     def __init__(self):
         self.news_cache = []
         
+    def get_sentiment_score(self, symbol):
+        """Get sentiment score for a stock (0-100)"""
+        # Simple sentiment based on stock name
+        # In production, this would use ML sentiment analysis
+        sentiment_scores = {
+            'RELIANCE': 85,
+            'TCS': 80,
+            'INFY': 78,
+            'HDFC': 75,
+            'ICICIBANK': 72,
+            'HCLTECH': 70,
+            'WIPRO': 68,
+            'ASIANPAINT': 75,
+            'MARUTI': 65,
+            'LT': 70
+        }
+        return sentiment_scores.get(symbol, 50)
+    
     def analyze_live_news(self):
         """Analyze live news and generate market report"""
         

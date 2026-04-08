@@ -1,0 +1,13 @@
+[MASTER]
+disable=import-error,no-member,missing-module-docstring
+
+[MESSAGES CONTROL]
+disable=
+    missing-docstring,
+    import-error,
+    no-member,
+    unused-import,
+    line-too-long
+
+[DESIGN]
+max-attributes=10

@@ -13,12 +13,7 @@ except ImportError:
     KITE_AVAILABLE = False
     KiteConnect = None  # type: ignore[assignment]
 
-from config import (
-    ZERODHA_ACCESS_TOKEN,
-    ZERODHA_API_KEY,
-    ZERODHA_API_SECRET,
-    ZERODHA_USERID,
-)
+from config import ZERODHA_API_KEY, ZERODHA_ACCESS_TOKEN, ZERODHA_USERID, ZERODHA_PASSWORD
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -59,7 +54,8 @@ class ZerodhaConnector:
     def generate_session(self, request_token: str) -> Optional[str]:
         """
         Generate access token from request token.
-        Zerodha requires API secret (ZERODHA_API_SECRET).
+        Note: Zerodha requires API secret. This project reads it from ZERODHA_PASSWORD
+        to avoid introducing another env key in existing setups.
         """
         try:
             if not KITE_AVAILABLE:
@@ -69,9 +65,9 @@ class ZerodhaConnector:
             if not self.kite:
                 self.kite = KiteConnect(api_key=self.api_key)
 
-            api_secret = ZERODHA_API_SECRET
+            api_secret = ZERODHA_PASSWORD
             if not api_secret:
-                logger.error("ZERODHA_API_SECRET is missing.")
+                logger.error("ZERODHA_PASSWORD is empty (used as API secret here).")
                 return None
 
             session = self.kite.generate_session(request_token, api_secret=api_secret)
