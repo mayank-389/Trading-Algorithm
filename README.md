@@ -381,3 +381,4 @@ This is an **educational trading tool**. Always:
 **Ready to trade? Run: `python main.py`**
 
 🚀 Happy Trading! 📈
+Start Investing From Today
